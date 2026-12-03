@@ -2,7 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1e22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HEVILA">
+<meta name="description" content="HEVILA: tetris desenhado à mão, com som e explosões.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>HEVILA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,17 +104,99 @@ button{
 }
 button:active{transform:translateY(2px)}
 
-#touch{display:none;gap:10px;margin-top:14px;justify-content:center}
-#touch button{
-  width:64px;height:64px;flex:none;font-size:26px;border-radius:50% 46% 52% 44%;
-  background:rgba(169,173,196,.14);touch-action:none
-}
-#touch button.wide{width:84px;font-size:18px}
-@media (pointer:coarse){
-  #touch{display:flex}
-  .help{display:none}
-}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10}
+
+/* ============ CELULAR ============ */
+html,body{overscroll-behavior:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#mobile{display:none}
+body.mobile #wrap{display:none}
+body.mobile #mobile{
+  display:flex;flex-direction:column;gap:8px;position:fixed;inset:0;z-index:1;
+  padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px)
+          calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 10px);
+}
+#mTop{display:flex;align-items:center;gap:6px}
+#mTitle{
+  font-family:'Gochi Hand',cursive;font-size:30px;line-height:1;letter-spacing:1px;margin-right:auto;white-space:nowrap
+}
+#mTitle span{display:inline-block;-webkit-text-stroke:1.5px var(--ink);text-shadow:2px 2px 0 var(--ink)}
+#mTitle span:nth-child(1){color:var(--lips)} #mTitle span:nth-child(2){color:var(--honey)}
+#mTitle span:nth-child(3){color:var(--lav2)} #mTitle span:nth-child(4){color:var(--eye)}
+#mTitle span:nth-child(5){color:var(--blush)} #mTitle span:nth-child(6){color:var(--gold)}
+.mStat{
+  display:flex;flex-direction:column;align-items:center;min-width:44px;padding:3px 7px 2px;
+  background:rgba(32,36,41,.92);border:2px solid var(--lav);border-radius:12px 8px 13px 7px
+}
+.mStat small,.mBox small{display:block;font-size:12px;color:var(--lav2);line-height:1}
+.mStat b,.mBox b{display:block;font-weight:400;font-size:21px;color:var(--gold);line-height:1.1}
+.mBox b{font-size:17px;margin-top:2px}
+#mScoreBox{min-width:74px}
+.icon{
+  width:46px;height:46px;flex:none;padding:0;font-size:17px;border-radius:50% 46% 52% 44%;
+  display:flex;align-items:center;justify-content:center
+}
+#mMid{flex:1;min-height:0;display:flex;gap:6px}
+#mBoardSlot{flex:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+#mSide{width:60px;flex:none;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.mBox{
+  background:rgba(32,36,41,.92);border:2px solid var(--lav);border-radius:12px 8px 13px 7px;
+  padding:5px 2px 4px;text-align:center
+}
+.mBox canvas{display:block;width:54px;margin:3px auto 0}
+#mHoldBox{cursor:pointer}
+#mHoldBox:active{transform:scale(.95)}
+
+#mPad{--s:min(68px,17vw);display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+#mobile button{touch-action:none;transition:transform .06s, background .06s}
+#mobile button.on{transform:scale(.9);background:rgba(169,173,196,.38)}
+.pb{
+  width:var(--s);height:var(--s);flex:none;padding:0;font-size:26px;line-height:1;
+  border-width:2.5px;border-radius:50% 46% 52% 44%;background:rgba(169,173,196,.13);
+  display:flex;align-items:center;justify-content:center
+}
+.cluster{display:flex;gap:8px}
+.cluster.left{display:grid;grid-template-columns:var(--s) var(--s);gap:8px}
+.cluster.left .wide{grid-column:span 2;width:auto;height:calc(var(--s)*.72);border-radius:22px 16px 24px 15px}
+.cluster.mid{flex-direction:column;align-items:center}
+.cluster.mid .pb{width:calc(var(--s)*.8);height:calc(var(--s)*.8);font-size:22px}
+.cluster.mid .pb.txt{font-size:13px}
+.cluster.right{flex-direction:column;align-items:center}
+.cluster.right .big{width:calc(var(--s)*1.18);height:calc(var(--s)*1.18);font-size:34px;
+  border-color:var(--lips);background:rgba(217,74,92,.18)}
+.cluster.right .wide{width:calc(var(--s)*1.4);height:calc(var(--s)*.72);font-size:18px;
+  border-radius:22px 16px 24px 15px;border-color:var(--gold);background:rgba(224,190,114,.14)}
+
+@media (orientation:landscape){
+  body.mobile #mobile{
+    display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;
+    grid-template-areas:"mc top rc" "lc mid rc";column-gap:16px;row-gap:6px
+  }
+  body.mobile #mTop{grid-area:top}
+  body.mobile #mMid{grid-area:mid}
+  body.mobile #mPad{display:contents}
+  body.mobile .cluster.left{grid-area:lc;align-self:end}
+  body.mobile .cluster.mid{grid-area:mc;flex-direction:row}
+  body.mobile .cluster.right{grid-area:rc;align-self:end}
+  body.mobile #mTitle{font-size:24px}
+}
+
+@media (max-width:380px){
+  #mTitle{font-size:22px}
+  #mTop{gap:4px}
+  .mStat{min-width:38px;padding:3px 5px 2px}
+  #mScoreBox{min-width:62px}
+  .icon{width:42px;height:42px}
+}
+/* overlay e menu adaptados à tela pequena */
+body.mobile #overlay{gap:10px;padding:14px}
+body.mobile #overlay h2{font-size:38px}
+body.mobile #overlay p{font-size:18px;line-height:1.25}
+body.mobile #overlay .big{font-size:34px}
+.tut{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;text-align:left;font-size:17px;color:#dfe1ea;margin:4px 0}
+.tut b{color:var(--gold);font-weight:400;text-align:center}
+.mbtn{flex:none;min-width:190px;font-size:20px;padding:9px 14px}
+.mbtn.main{border-color:var(--lips);background:rgba(217,74,92,.2)}
 </style>
 </head>
 <body>
@@ -161,13 +252,39 @@ button:active{transform:translateY(2px)}
     </aside>
   </div>
 
-  <div id="touch">
-    <button data-act="left">◀</button>
-    <button data-act="rot">⟳</button>
-    <button data-act="right">▶</button>
-    <button data-act="down">▼</button>
-    <button data-act="drop" class="wide">queda</button>
-    <button data-act="hold" class="wide">guardar</button>
+</div>
+
+<!-- layout para celular: o tabuleiro é movido para cá via JS -->
+<div id="mobile">
+  <div id="mTop">
+    <div id="mTitle"><span>H</span><span>E</span><span>V</span><span>I</span><span>L</span><span>A</span></div>
+    <div class="mStat" id="mScoreBox"><small>pontos</small><b id="mScore">0</b></div>
+    <div class="mStat"><small>nível</small><b id="mLevel">1</b></div>
+    <div class="mStat"><small>linhas</small><b id="mLines">0</b></div>
+    <button class="icon" id="mPause" aria-label="pausa">❚❚</button>
+  </div>
+  <div id="mMid">
+    <div id="mBoardSlot"></div>
+    <div id="mSide">
+      <div class="mBox" id="mHoldBox"><small>guardar</small><canvas id="mHold" width="120" height="90"></canvas></div>
+      <div class="mBox"><small>próximas</small><canvas id="mNext" width="120" height="330"></canvas></div>
+      <div class="mBox"><small>recorde</small><b id="mBest">0</b></div>
+    </div>
+  </div>
+  <div id="mPad">
+    <div class="cluster left">
+      <button class="pb" data-act="left" aria-label="esquerda">◀</button>
+      <button class="pb" data-act="right" aria-label="direita">▶</button>
+      <button class="pb wide" data-act="down" aria-label="descer">▼</button>
+    </div>
+    <div class="cluster mid">
+      <button class="pb txt" data-act="hold" aria-label="guardar">guardar</button>
+      <button class="pb" data-act="rotl" aria-label="girar ao contrário">↺</button>
+    </div>
+    <div class="cluster right">
+      <button class="pb big" data-act="rot" aria-label="girar">⟳</button>
+      <button class="pb wide" data-act="drop" aria-label="queda">⤓ queda</button>
+    </div>
   </div>
 </div>
 
@@ -304,9 +421,29 @@ const nctx=$('next').getContext('2d'); nctx.scale(SC,SC);
 const hctx=$('hold').getContext('2d'); hctx.scale(SC,SC);
 const overlay=$('overlay'), gameEl=$('game'), wrap=$('wrap');
 const fx=$('fx'), fctx=fx.getContext('2d');
+const mhctx=$('mHold').getContext('2d'); mhctx.scale(SC,SC);
+const mnctx=$('mNext').getContext('2d'); mnctx.scale(SC,SC);
+const boardWrap=$('boardWrap'), deskSlot=boardWrap.parentNode, deskNext=boardWrap.nextElementSibling;
+let isMobile=false;
+
+/* ================== PREFERÊNCIAS, VIBRAÇÃO E TELA LIGADA ================== */
+function loadPref(k,def){ try{ const v=localStorage.getItem(k); return v===null?def:v==='1'; }catch(e){ return def; } }
+function savePref(k,v){ try{ localStorage.setItem(k,v?'1':'0'); }catch(e){} }
+const canVibrate=typeof navigator.vibrate==='function';
+let vibOn=loadPref('hevila_vib',true);
+function buzz(p){ if(vibOn&&canVibrate){ try{ navigator.vibrate(p); }catch(e){} } }
+let wakeLock=null;
+async function keepAwake(on){
+  try{
+    if(on&&'wakeLock' in navigator&&!wakeLock){
+      wakeLock=await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release',()=>{ wakeLock=null; });
+    } else if(!on&&wakeLock){ await wakeLock.release(); wakeLock=null; }
+  }catch(e){}
+}
 
 /* ================== ÁUDIO (Web Audio, sem arquivos) ================== */
-let AC=null, master, sfxGain, musicGain, NB, muted=false, musicTimer=null;
+let AC=null, master, sfxGain, musicGain, NB, muted=!loadPref('hevila_sound',true), musicTimer=null;
 function initAudio(){
   if(AC){ if(AC.state==='suspended') AC.resume(); return; }
   const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
@@ -395,7 +532,9 @@ function stopMusic(){ clearInterval(musicTimer); musicTimer=null; }
 function toggleMute(){
   muted=!muted;
   if(master) master.gain.value=muted?0:.6;
+  savePref('hevila_sound',!muted);
   $('bMute').textContent=muted?'som ✗':'som ✓';
+  if(mode==='pause') showPauseMenu();
 }
 
 /* ================== ESTADO DO JOGO ================== */
@@ -476,14 +615,14 @@ function hardDrop(){
   while(!grounded()){ cur.y++; d++; }
   score+=d*2;
   fxHardDrop(startY,d);
-  sfx.hard(); shake(4+Math.min(d,12)*.4);
+  sfx.hard(); shake(4+Math.min(d,12)*.4); buzz(18);
   lock(true);
 }
 function holdPiece(){
   if(!canHold) return;
   const t=cur.t;
   if(holdT){ const h=holdT; holdT=t; spawn(h); } else { holdT=t; spawn(); }
-  canHold=false; sfx.hold();
+  canHold=false; sfx.hold(); buzz(6);
 }
 function gravityMs(){ return Math.max(40, 1000*Math.pow(.8-(level-1)*.007, level-1)); }
 
@@ -493,7 +632,7 @@ function lock(hard){
     if(y<0) above=true;
     else board[y][x]={t:cur.t,v:i%4};
   });
-  if(!hard){ sfx.lock(); fxLock(); }
+  if(!hard){ sfx.lock(); fxLock(); buzz(8); }
   const full=[];
   for(let y=0;y<ROWS;y++) if(board[y].every(c=>c)) full.push(y);
   canHold=true;
@@ -516,6 +655,7 @@ function startClear(full){
   clearRows=full; clearT=0; mode='clear'; cur=null;
   fxClear(full,n,pts);
   sfx.clear(n);
+  buzz(n===4?[40,40,90,40,140]:[20+n*15]);
 }
 function finishClear(){
   board=board.filter((_,i)=>!clearRows.includes(i));
@@ -524,7 +664,7 @@ function finishClear(){
   lines+=clearRows.length;
   level=Math.floor(lines/10)+1;
   if(level>oldLevel){
-    sfx.level();
+    sfx.level(); buzz([20,40,20,40,30]);
     const r=boardCv.getBoundingClientRect();
     addText(`NÍVEL ${level}!`, r.left+r.width/2, r.top+r.height*.35, COLORS.L, 1.1);
     for(let i=0;i<6;i++) addStar(r.left+Math.random()*r.width, r.top+Math.random()*r.height*.5);
@@ -534,7 +674,7 @@ function finishClear(){
 }
 
 function gameOver(){
-  mode='over'; stopMusic(); sfx.over();
+  mode='over'; stopMusic(); sfx.over(); buzz([120,60,220]); keepAwake(false);
   const newBest=score>best;
   if(newBest){ best=score; try{ localStorage.setItem('hevila_best',best); }catch(e){} }
   explodeStack();
@@ -543,7 +683,8 @@ function gameOver(){
     showOverlay(`<h2>Fim de jogo</h2>
       <p>pontos</p><div class="big">${score.toLocaleString('pt-BR')}</div>
       ${newBest?'<p style="color:var(--gold)">✦ novo recorde! ✦</p>':''}
-      <p class="blink">toque ou ENTER para jogar de novo</p>`);
+      <button class="mbtn main" data-menu="start">jogar de novo</button>
+      ${isMobile?'':'<p class="blink">ou aperte ENTER</p>'}`);
   },1200);
 }
 function explodeStack(){
@@ -572,14 +713,39 @@ function startGame(){
   parts=[];
   reset(); mode='play'; hideOverlay();
   if(AC) { stopMusic(); startMusic(); }
+  keepAwake(true);
+}
+function showPauseMenu(){
+  showOverlay(`<h2>Pausa</h2>
+    <button class="mbtn main" data-menu="resume">continuar</button>
+    <button class="mbtn" data-menu="sound">som: ${muted?'desligado':'ligado'}</button>
+    ${canVibrate?`<button class="mbtn" data-menu="vib">vibração: ${vibOn?'ligada':'desligada'}</button>`:''}
+    <button class="mbtn" data-menu="restart">recomeçar</button>
+    ${isMobile?'':'<p>P para continuar · M para o som</p>'}`);
 }
 function togglePause(){
   if(mode==='play'||mode==='clear'){
-    prevMode=mode; mode='pause'; stopMusic();
-    showOverlay('<h2>Pausa</h2><p class="blink">P ou toque para continuar</p>');
+    prevMode=mode; mode='pause'; stopMusic(); softHeld=false; rep.dir=0; held.l=held.r=false;
+    showPauseMenu(); keepAwake(false);
   } else if(mode==='pause'){
-    mode=prevMode; hideOverlay(); startMusic();
+    mode=prevMode; hideOverlay(); startMusic(); keepAwake(true);
   }
+}
+function showStart(){
+  showOverlay(isMobile
+    ? `<h2>HEVILA</h2>
+       <div class="tut">
+         <b>↔</b><span>arraste para mover</span>
+         <b>☝</b><span>toque para girar</span>
+         <b>⇣</b><span>deslize rápido para baixo: queda</span>
+         <b>⇡</b><span>deslize para cima: guardar</span>
+       </div>
+       <p style="font-size:15px">ou use os botões embaixo</p>
+       <button class="mbtn main" data-menu="start">jogar</button>`
+    : `<h2>HEVILA</h2>
+       <p>encaixe as peças,<br>complete linhas<br>e faça tudo explodir!</p>
+       <button class="mbtn main" data-menu="start">jogar</button>
+       <p class="blink">ou aperte ENTER</p>`);
 }
 function showOverlay(html){ overlay.innerHTML=html; overlay.classList.remove('hidden'); }
 function hideOverlay(){ overlay.classList.add('hidden'); }
@@ -614,7 +780,8 @@ function burst(x,y,color,cs,count,power){
 }
 function addRing(x,y,color,r0,r1,w,max){ parts.push({k:'ring',x,y,vx:0,vy:0,g:0,life:0,max,color,r0,r1,w}); }
 function addText(text,x,y,color,scale=1){
-  parts.push({k:'text',x,y,vx:0,vy:-.035,g:0,life:0,max:1300,color,text,scale});
+  const kk=Math.max(.7,boardCv.getBoundingClientRect().width/300);
+  parts.push({k:'text',x,y,vx:0,vy:-.035*kk,g:0,life:0,max:1300,color,text,scale:scale*kk});
 }
 function addStar(x,y){
   const a=Math.random()*Math.PI*2, sp=.1+Math.random()*.3;
@@ -795,14 +962,23 @@ function drawSide(){
   }
   hctx.clearRect(0,0,120,75);
   if(holdT) drawMini(hctx,holdT,60,38,22,canHold?1:.35);
+  if(!isMobile) return;
+  mnctx.clearRect(0,0,60,165);
+  if(queue){
+    drawMini(mnctx,queue[0],30,24+Math.sin(performance.now()*.004),15);
+    drawMini(mnctx,queue[1],30,82,12);
+    drawMini(mnctx,queue[2],30,134,11);
+  }
+  mhctx.clearRect(0,0,60,45);
+  if(holdT) drawMini(mhctx,holdT,30,23,13,canHold?1:.35);
 }
 let shown={};
 function setText(id,v){ if(shown[id]!==v){ shown[id]=v; $(id).textContent=v; } }
 function updateHUD(){
-  setText('score',(score||0).toLocaleString('pt-BR'));
-  setText('level',String(level||1));
-  setText('lines',String(lines||0));
-  setText('best',Math.max(best,score||0).toLocaleString('pt-BR'));
+  const sc=(score||0).toLocaleString('pt-BR'), lv=String(level||1), ln=String(lines||0);
+  const bs=Math.max(best,score||0).toLocaleString('pt-BR');
+  setText('score',sc); setText('level',lv); setText('lines',ln); setText('best',bs);
+  setText('mScore',sc); setText('mLevel',lv); setText('mLines',ln); setText('mBest',bs);
 }
 
 /* ================== LOOP ================== */
@@ -876,41 +1052,141 @@ addEventListener('keyup',e=>{
 });
 addEventListener('blur',()=>{ if(mode==='play'||mode==='clear') togglePause(); });
 
-overlay.addEventListener('pointerdown',()=>{
+// overlay: botões do menu; toque no fundo inicia ou continua
+overlay.addEventListener('click',e=>{
   initAudio();
-  if(mode==='start'||mode==='over') startGame();
-  else if(mode==='pause') togglePause();
+  const b=e.target.closest('[data-menu]');
+  const act=b?b.dataset.menu:null;
+  if(act==='sound'){ toggleMute(); return; }
+  if(act==='vib'){ vibOn=!vibOn; savePref('hevila_vib',vibOn); buzz(30); showPauseMenu(); return; }
+  if(act==='restart'||act==='start'){ startGame(); return; }
+  if(act==='resume'){ togglePause(); return; }
+  if(!b){
+    if(mode==='start') startGame();
+    else if(mode==='pause') togglePause();
+  }
 });
 $('bMute').addEventListener('click',()=>{ initAudio(); toggleMute(); });
 $('bPause').addEventListener('click',()=>{ initAudio(); togglePause(); });
+$('mPause').addEventListener('click',()=>{ initAudio(); togglePause(); });
+$('mHoldBox').addEventListener('pointerdown',e=>{
+  e.preventDefault(); initAudio();
+  if(mode==='play'&&cur) holdPiece();
+});
 
-document.querySelectorAll('#touch button').forEach(b=>{
+// botões do celular (segurar ◀ ▶ ▼ repete o movimento)
+document.querySelectorAll('#mPad button').forEach(b=>{
   const act=b.dataset.act;
+  let pid=null;
   b.addEventListener('pointerdown',e=>{
     e.preventDefault(); initAudio();
-    if(mode==='start'||mode==='over'){ startGame(); return; }
-    if(mode!=='play') return;
+    pid=e.pointerId; try{ b.setPointerCapture(pid); }catch(_){}
+    b.classList.add('on');
+    if(mode==='start'||mode==='over'){ return; }
+    if(mode!=='play'||!cur) return;
+    buzz(4);
     if(act==='left'){ held.l=true; pressDir(-1); }
     if(act==='right'){ held.r=true; pressDir(1); }
     if(act==='down'){ softHeld=true; softDrop(); }
     if(act==='rot') rotate(1);
+    if(act==='rotl') rotate(-1);
     if(act==='drop') hardDrop();
     if(act==='hold') holdPiece();
   });
-  const up=()=>{
+  const up=e=>{
+    if(pid===null||(e&&e.pointerId!==pid)) return;
+    pid=null; b.classList.remove('on');
     if(act==='left') releaseDir(-1);
     if(act==='right') releaseDir(1);
     if(act==='down') softHeld=false;
   };
-  b.addEventListener('pointerup',up); b.addEventListener('pointerleave',up); b.addEventListener('pointercancel',up);
+  b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); b.addEventListener('lostpointercapture',up);
+});
+
+// gestos no tabuleiro: arrastar move, toque gira, deslize rápido p/ baixo solta, deslize p/ cima guarda
+(function gestures(){
+  let g=null;
+  boardWrap.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse') return;
+    if(!overlay.classList.contains('hidden')&&overlay.contains(e.target)) return;
+    initAudio();
+    const now=performance.now();
+    g={id:e.pointerId,x0:e.clientX,y0:e.clientY,ax:e.clientX,ay:e.clientY,t0:now,lastY:e.clientY,lastT:now,vy:0,moved:false,soft:false};
+    try{ boardWrap.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  boardWrap.addEventListener('pointermove',e=>{
+    if(!g||e.pointerId!==g.id) return;
+    const now=performance.now(), cell=boardCv.getBoundingClientRect().width/COLS;
+    const iv=(e.clientY-g.lastY)/Math.max(1,now-g.lastT);
+    g.vy=g.vy*.5+iv*.5; g.lastY=e.clientY; g.lastT=now;
+    if(Math.abs(e.clientX-g.x0)>10||Math.abs(e.clientY-g.y0)>10) g.moved=true;
+    if(mode!=='play'||!cur) return;
+    const step=cell*.8;
+    let dx=e.clientX-g.ax;
+    while(dx>=step&&cur){ move(1); g.ax+=step; dx-=step; }
+    while(dx<=-step&&cur){ move(-1); g.ax-=step; dx+=step; }
+    if(e.clientY<g.ay) g.ay=e.clientY;
+    let dy=e.clientY-g.ay;
+    // arrasto lento para baixo = descida suave, célula a célula
+    if(g.vy<.8){
+      while(dy>=cell&&cur){ softDrop(); g.ay+=cell; dy-=cell; g.soft=true; }
+    }
+  });
+  const end=e=>{
+    if(!g||e.pointerId!==g.id) return;
+    const dt=performance.now()-g.t0, dx=e.clientX-g.x0, dy=e.clientY-g.y0;
+    const cell=boardCv.getBoundingClientRect().width/COLS;
+    const gg=g; g=null;
+    if(e.type==='pointercancel'||mode!=='play'||!cur) return;
+    if(!gg.moved&&dt<300){ rotate(1); return; }
+    if(dy>cell*1.5&&Math.abs(dy)>Math.abs(dx)*1.3&&(gg.vy>.6||dy/dt>.9)){ hardDrop(); return; }
+    if(-dy>cell*2&&Math.abs(dy)>Math.abs(dx)*1.5&&dt<600){ holdPiece(); return; }
+  };
+  boardWrap.addEventListener('pointerup',end);
+  boardWrap.addEventListener('pointercancel',end);
+})();
+
+addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&(mode==='play'||mode==='clear')) togglePause();
+  else if(!document.hidden&&mode==='play') keepAwake(true);
 });
 
 /* ================== LAYOUT E RABISCOS DE FUNDO ================== */
+function detectMobile(){
+  return matchMedia('(pointer:coarse)').matches || innerWidth<720;
+}
+function layoutMobile(){
+  const slot=$('mBoardSlot');
+  boardWrap.style.width=boardWrap.style.height='0px';
+  boardCv.style.width=boardCv.style.height='0px';
+  const w=slot.clientWidth-10, h=slot.clientHeight-10;
+  const cell=Math.max(8,Math.floor(Math.min(w/COLS,h/ROWS)));
+  const W=cell*COLS+'px', H=cell*ROWS+'px';
+  boardWrap.style.width=boardCv.style.width=W;
+  boardWrap.style.height=boardCv.style.height=H;
+}
 function fit(){
-  wrap.style.transform='none';
-  const w=wrap.offsetWidth+24, h=wrap.offsetHeight+24;
-  const s=Math.min(innerWidth/w, innerHeight/h, 1.35);
-  wrap.style.transform=`scale(${s})`;
+  const m=detectMobile();
+  if(m!==isMobile){
+    isMobile=m;
+    document.body.classList.toggle('mobile',m);
+    if(m) $('mBoardSlot').appendChild(boardWrap);
+    else {
+      deskSlot.insertBefore(boardWrap,deskNext);
+      boardWrap.style.width=boardWrap.style.height=boardCv.style.width=boardCv.style.height='';
+    }
+    if(mode==='start') showStart();
+    if(mode==='pause') showPauseMenu();
+  }
+  if(isMobile){
+    layoutMobile();
+  } else {
+    wrap.style.transform='none';
+    const w=wrap.offsetWidth+24, h=wrap.offsetHeight+24;
+    const s=Math.min(innerWidth/w, innerHeight/h, 1.35);
+    wrap.style.transform=`scale(${s})`;
+  }
   resizeFx();
 }
 function doodles(){
@@ -933,13 +1209,21 @@ function doodles(){
 /* ================== INÍCIO ================== */
 board=emptyBoard();
 doodles();
-showOverlay(`<h2>HEVILA</h2>
-  <p>encaixe as peças,<br>complete linhas<br>e faça tudo explodir!</p>
-  <p class="blink">toque ou aperte ENTER</p>`);
-addEventListener('resize',fit);
+$('bMute').textContent=muted?'som ✗':'som ✓';
 fit();
+showStart();
+let resizeT=0;
+function onResize(){ clearTimeout(resizeT); resizeT=setTimeout(fit,60); }
+addEventListener('resize',onResize);
+addEventListener('orientationchange',onResize);
+if(window.visualViewport) visualViewport.addEventListener('resize',onResize);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 requestAnimationFrame(frame);
+
+// funciona offline e pode ser instalado como app (só quando servido por http/https, ex.: GitHub Pages)
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>
